@@ -6,7 +6,9 @@
     <p>Find the perfect car for your journey with our extensive fleet of vehicles.</p>
     <div class="hero-buttons">
       <a href="{{ url_for('cars') }}" class="btn btn-primary">Browse Cars</a>
+      {% if not user %}
       <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign In</a>
+      {% endif %}
     </div>
   </div>
 </div>
