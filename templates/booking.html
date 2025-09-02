@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-20">Book Car</h2>
+
+<div class="card mb-20">
+  <div class="card-header">
+    Car Details
+  </div>
+  <div class="card-body">
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <div style="flex: 1;">
+        <h3>#{{ car.id }}: {{ car.make }} {{ car.model }} ({{ car.year }})</h3>
+        <p>Mileage: {{ car.mileage }} km</p>
+        <p>Price: <span style="font-size: 20px; font-weight: bold; color: #2ecc71;">${{ "%.2f"|format(car.base_price) }}/day</span></p>
+        <p>Rental period: {{ car.min_days }}-{{ car.max_days }} days</p>
+      </div>
+      <div style="text-align: right; flex: 1;">
+        <span class="status approved">Available</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    Select Rental Dates
+  </div>
+  <div class="card-body">
+    <form method="post" style="max-width: 400px; margin: 0 auto;">
+      <input type="hidden" name="car_id" value="{{ car.id }}">
+      
+      <div style="margin-bottom: 20px;">
+        <label>Start Date</label>
+        <input name="start_date" type="date" required>
+      </div>
+      
+      <div style="margin-bottom: 20px;">
+        <label>End Date</label>
+        <input name="end_date" type="date" required>
+      </div>
+      
+      <div class="alert alert-info" style="margin-bottom: 20px;">
+        <p><strong>Note:</strong> Rental period must be between {{ car.min_days }}-{{ car.max_days }} days.</p>
+        <p>Your booking request will be reviewed by an administrator.</p>
+      </div>
+      
+      <button type="submit" style="width: 100%;">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

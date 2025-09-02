@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section">
+  <div class="hero-content">
+    <h1>Welcome to Car Rental System</h1>
+    <p>Find the perfect car for your journey with our extensive fleet of vehicles.</p>
+    <div class="hero-buttons">
+      <a href="{{ url_for('cars') }}" class="btn btn-primary">Browse Cars</a>
+      <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<div class="features-section">
+  <div class="container">
+    <h2 class="text-center mb-20">Why Choose Us</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚗</div>
+        <h3>Wide Selection</h3>
+        <p>Choose from a diverse range of vehicles to suit your needs and budget.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Competitive Pricing</h3>
+        <p>Transparent pricing with no hidden fees and great discounts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Quick Booking</h3>
+        <p>Simple and fast booking process with instant confirmation.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="testimonials-section">
+  <div class="container">
+    <h2 class="text-center mb-20">What Our Customers Say</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Excellent service! The booking process was easy and the car was in perfect condition."
+        <div class="testimonial-author">- John D.</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">"Great experience from start to finish. Highly recommended for anyone looking to rent a car."
+        <div class="testimonial-author">- Sarah M.</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-20">Admin - Rental Management</h2>
+
+{% if items %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Car Details</th>
+        <th>Rental Period</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r, car in items %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.user_id }}</td>
+          <td>
+            <div style="font-weight: bold;">{{ car.make }} {{ car.model }} ({{ car.year }})</div>
+          </td>
+
+          <td>
+            <div style="white-space: nowrap;">{{ r.start_date }}</div>
+            <div style="text-align: center;">~</div>
+            <div style="white-space: nowrap;">{{ r.end_date }}</div>
+          </td>
+          <td>
+            {% set days = (r.end_date - r.start_date).days + 1 %}
+            {% set total = days * car.base_price %}
+            ${{ "%.2f"|format(total) }}
+          </td>
+
+          <td>
+            <span class="status {{ 
+              'pending' if r.status == 'pending' else 
+              'approved' if r.status == 'approved' else 'rejected' 
+            }}">
+              {{ r.status | capitalize }}
+            </span>
+          </td>
+          <td>
+            {% if r.status == 'pending' %}
+              <form style="display:inline" method="post" action="{{ url_for('admin_rentals') }}">
+                <input type="hidden" name="id" value="{{ r.id }}">
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" style="background: #2ecc71;">Approve</button>
+              </form>
+
+              <form style="display:inline" method="post" action="{{ url_for('admin_rentals') }}">
+                <input type="hidden" name="id" value="{{ r.id }}">
+                <input type="hidden" name="action" value="reject">
+                <button type="submit" style="background: #e74c3c;">Reject</button>
+              </form>
+            {% else %}
+              <span style="color: #7f8c8d;">No actions</span>
+            {% endif %}
+          </td>
+
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <div class="alert alert-info text-center">
+    <h3>No rental requests found</h3>
+    <p>There are currently no rental requests to manage.</p>
+  </div>
+{% endif %}
+{% endblock %}

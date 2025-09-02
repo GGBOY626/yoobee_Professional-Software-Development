@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-center mb-20">Available Cars</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+  {% for c in items %}
+    <div class="card">
+      <div class="card-header">
+        {{ c.make }} {{ c.model }}
+      </div>
+      <div class="card-body">
+        <p><strong>Year:</strong> {{ c.year }}</p>
+        <p><strong>Price:</strong> NZD {{ "%.2f"|format(c.base_price) }}/day</p>
+        <p><strong>Mileage:</strong> {{ c.mileage }} km</p>
+        <p><strong>Minimum Rental:</strong> {{ c.min_days }} days</p>
+        <p><strong>Maximum Rental:</strong> {{ c.max_days }} days</p>
+        
+        {% if user %}
+          <a href="{{ url_for('book', car_id=c.id) }}">
+            <button style="width: 100%; margin-top: 15px;">Book Now</button>
+          </a>
+        {% else %}
+          <p class="text-center mt-20">Please <a href="{{ url_for('login') }}">login</a> to book</p>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center">
+      <h3>No cars available at the moment</h3>
+      <p>Please check back later.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% if not user %}
+  <div class="text-center mt-20">
+    <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+  </div>
+{% endif %}
+{% endblock %}

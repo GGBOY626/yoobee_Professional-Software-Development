@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<nav>
+  <div class="container">
+    <div class="nav-brand">
+      <a href="{{ url_for('index') }}" style="font-size: 1.2em; font-weight: bold;">Car Rental System</a>
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('cars') }}">Browse Cars</a>
+      {% if user %}
+        <span>Hi, {{ user.username }}{% if user.role=='admin' %} (admin){% endif %}</span>
+        {% if user.role=='admin' %}
+          <a href="{{ url_for('admin_cars') }}">Manage Cars</a>
+          <a href="{{ url_for('admin_rentals') }}">Manage Rentals</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <main class="fade-in">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category if category else 'info' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script>
+  // 添加表单验证
+  document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+      form.addEventListener('submit', function(e) {
+        let isValid = true;
+        const requiredInputs = form.querySelectorAll('input[required], select[required]');
+        
+        requiredInputs.forEach(input => {
+          if (!input.value.trim()) {
+            isValid = false;
+            input.style.borderColor = '#e74c3c';
+            input.style.boxShadow = '0 0 0 3px rgba(231, 76, 60, 0.1)';
+          } else {
+            input.style.borderColor = '';
+            input.style.boxShadow = '';
+          }
+        });
+        
+        if (!isValid) {
+          e.preventDefault();
+          alert('Please fill in all required fields');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
