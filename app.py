@@ -1,8 +1,25 @@
 from datetime import date, timedelta
+
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
+import os, sqlite3
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+
+@event.listens_for(Engine, "connect")
+def _set_sqlite_pragma(dbapi_connection, connection_record):
+    try:
+        if isinstance(dbapi_connection, sqlite3.Connection):
+            cursor = dbapi_connection.cursor()
+            cursor.execute("PRAGMA foreign_keys=ON;")
+            cursor.close()
+    except Exception:
+        pass
+
+
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -99,6 +116,43 @@ def quote_price(car: Car, start: date, end: date) -> float:
         total += float(car.base_price) * factor
         curr += timedelta(days=1)
     return round(total * long_rent_discount(days), 2)
+
+def is_sqlite_demo() -> bool:
+    uri = app.config.get("SQLALCHEMY_DATABASE_URI", "")
+    return uri.startswith("sqlite:///") and os.getenv("DEMO_SQLITE", "0") == "1"
+
+def seed_demo_data():
+    """Seed demo data (only when running in SQLite demo mode)"""
+    if User.query.first():
+        return
+
+    admin = User(username="admin", role="admin")
+    admin.set_password("admin123")
+    user = User(username="user", role="customer")
+    user.set_password("user123")
+    db.session.add_all([admin, user])
+
+    cars = [
+        Car(make="Toyota", model="Corolla", year=2020, mileage=35000, available=True,
+            min_days=1, max_days=30, base_price=60.00),
+        Car(make="Honda", model="Civic", year=2019, mileage=42000, available=True,
+            min_days=1, max_days=30, base_price=58.00),
+        Car(make="BMW", model="3", year=2022, mileage=8000, available=True,
+            min_days=2, max_days=15, base_price=120.00),
+    ]
+    db.session.add_all(cars)
+    db.session.commit()
+
+
+with app.app_context():
+    if is_sqlite_demo():
+        db.create_all()
+        if db.session.query(User).count() == 0:
+            print("[DEMO] Seeding demo data...")
+            seed_demo_data()
+            print("[DEMO] Seed complete.")
+        else:
+            print("[DEMO] Demo data already present.")
 
 # =======================
 # route
