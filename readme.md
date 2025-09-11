@@ -1,7 +1,7 @@
 # Car Rental System
 
 A simple **Car Rental Management System** built with **Flask, SQLAlchemy, and MySQL**.  
-This project is part of the **MSE800 – Professional Software Engineering** course.  
+This project is part of the **MSE800 – Professional Software Engineering** course.
 
 It demonstrates:
 - Object-Oriented Programming (OOP) and design patterns  
@@ -41,11 +41,13 @@ It demonstrates:
 ---
 
 ## 📂 Project Structure
-car_rental/
+```car_rental/
 ├─ app.py # Main Flask application
 ├─ config.py # Configuration (DB URL, secret key, pricing factor)
-├─ services/
-│ └─ pricing.py # Dynamic pricing logic
+├─ run_demo.bat (script for temporary start(Release Build Zip))
+├─ sql(create database and table in mysql)
+├─ requirements.txt(include need package)
+├─ car_rental_demo.db(sqlite data,for temporary use,function show)
 ├─ templates/ # Jinja2 HTML templates
 │ ├─ base.html
 │ ├─ index.html
@@ -58,55 +60,78 @@ car_rental/
 ├─ static/
 │ └─ styles.css
 ├─ tests/ # Unit tests
-│ ├─ test_route.py
-│ ├─ conftest.py
-│ 
-└─ requirements.txt
+  ├─ test_route.py
+  ├─ conftest.py
+```
+
 
 ---
 
 ## ⚙️ Installation
 
-1. **Clone repository**:
-   ```bash
-   git clone https://github.com/GGBOY626/yoobee_Professional-Software-Development.git
-   cd yoobee_Professional-Software-Development
+### Option 1 – **Quick Demo Mode (SQLite, recommended for evaluation)**
 
-2. Create virtual environment (recommended).
+1. Download and unzip the project.  
+2. Use terminal to start .\ **`run_demo.bat`**.(only for windows)  
 
-python -m venv .venv
-source .venv/bin/activate     # On Windows: .venv\Scripts\activate
+   The script will:  
+   - Ensure Python 3.10 environment is ready (create `.venv` if missing).  
+   - Install dependencies from `requirements.txt`.  
+   - Enable `DEMO_SQLITE=1` to use **SQLite** instead of MySQL.  
+   - Start the Flask server at [http://127.0.0.1:5000](http://127.0.0.1:5000).  
+
+**Script content:**
+```bat
+cd /d "%~dp0"
+
+if not exist ".venv\Scripts\activate.bat" (
+  py -3.10 -m venv .venv
+)
+
+call .venv\Scripts\activate.bat
+
+python -m pip install -U pip
+python -m pip install -i https://pypi.org/simple -r requirements.txt
+
+set DEMO_SQLITE=1
+python app.py
+
+🔑 Default accounts in demo mode:
+
+Admin: admin / admin123
+
+User: user / user123
+---
 
 
-3. Install dependencies.
-
-pip install -r requirements.txt
 
 
-4. Prepare MySQL database:
+Option 2 – Full Setup with MySQL
 
-CREATE DATABASE car_rental DEFAULT CHARACTER SET utf8mb4;
-USE car_rental;
--- Run provided SQL schema (users, cars, rentals)
+1. use document name sql to generate data.
 
-
-5. Set environment variables:
-
-export DATABASE_URL="mysql+pymysql://root:password@127.0.0.1:3306/car_rental"
-export SECRET_KEY="dev-secret"
-export PEAK_FACTOR="1.2"
-
-On Windows PowerShell:
+2. Set environment variables:
 
 setx DATABASE_URL "mysql+pymysql://root:password@127.0.0.1:3306/car_rental"
 setx SECRET_KEY "dev-secret"
 setx PEAK_FACTOR "1.2"
 
-▶️ Running the Application
+3. Install dependencies:
+
+pip install -r requirements.txt
+
+
+4. Run the application:
+
 python app.py
 
-
 Server starts at: http://127.0.0.1:5000
+
+🔑 Default accounts in demo mode:
+
+Admin: ray / 123654
+
+User: tom / 123456
 
 Routes
 
