@@ -1,7 +1,13 @@
-@echo off
-set DEMO_SQLITE=1
-set FLASK_ENV=production
-if "%PEAK_FACTOR%"=="" set PEAK_FACTOR=1.2
+cd /d "%~dp0"
 
-pip install -r requirements.txt
+if not exist ".venv\Scripts\activate.bat" (
+  py -3.10 -m venv .venv
+)
+
+call .venv\Scripts\activate.bat
+
+python -m pip install -U pip
+python -m pip install -i https://pypi.org/simple -r requirements.txt
+
+set DEMO_SQLITE=1
 python app.py
